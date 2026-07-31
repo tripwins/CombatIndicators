@@ -1,0 +1,21 @@
+combat-indicators:
+  enabled: true
+  automatic-damage:
+    enabled: true
+    minimum-damage: 0.0
+    color: "#FF5555"
+    bold: true
+    critical-suffix: "!"
+  custom-indicators:
+    enabled: true
+  render:
+    view-range: 32.0
+    lifetime-ticks: 12
+    follow-period-ticks: 4
+    height: 1.0
+    depth: 0.5
+    rise: 0.6
+    spread: 0.6
+    scale: 1.0
+    see-through: false
+  shadow: true

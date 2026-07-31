@@ -1,0 +1,6 @@
+name: CombatIndicatorsExample
+version: '${version}'
+main: org.example.indicators.ExamplePlugin
+api-version: '1.21'
+folia-supported: true
+description: Minimal plugin demonstrating the embedded CombatIndicators library.
