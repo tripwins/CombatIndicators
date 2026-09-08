@@ -121,8 +121,10 @@ final class IndicatorRenderer implements AutoCloseable {
         double side = randomOffset(random, rendering.spread());
         double vertical = randomOffset(random, rendering.spread());
         Vector forward = horizontalDirection(target.getLocation(), viewerLocation);
+        double offsetX = forward.getX() * rendering.depth() + -forward.getZ() * side;
+        double offsetZ = forward.getZ() * rendering.depth() + forward.getX() * side;
 
-        Location start = followTarget(target, rendering, forward, side, vertical, 0.0D);
+        Location start = followTarget(target, rendering, offsetX, offsetZ, vertical, 0.0D);
         TextDisplay display = target.getWorld().spawn(start, TextDisplay.class, spawned -> {
             spawned.setVisibleByDefault(false);
             spawned.setBillboard(Display.Billboard.CENTER);
@@ -157,8 +159,8 @@ final class IndicatorRenderer implements AutoCloseable {
             display.teleportAsync(followTarget(
                     target,
                     rendering,
-                    forward,
-                    side,
+                    offsetX,
+                    offsetZ,
                     vertical,
                     rise
             ));
@@ -187,15 +189,12 @@ final class IndicatorRenderer implements AutoCloseable {
     private static Location followTarget(
             LivingEntity target,
             IndicatorSettings.Rendering rendering,
-            Vector forward,
-            double side,
+            double offsetX,
+            double offsetZ,
             double vertical,
             double rise
     ) {
         Location base = target.getLocation();
-        Vector perpendicular = new Vector(-forward.getZ(), 0.0D, forward.getX());
-        double offsetX = forward.getX() * rendering.depth() + perpendicular.getX() * side;
-        double offsetZ = forward.getZ() * rendering.depth() + perpendicular.getZ() * side;
         double bodyHeight = Math.max(rendering.height(), target.getHeight() * 0.55D);
 
         return new Location(
